@@ -1,0 +1,29 @@
+GRAMMAIRE SIMPLIFIEE POUR SOUS-ENSEMBLE PHP
+
+Programme   → Instruction*
+Instruction → Declaration | Affectation | Switch | AutreInstruction ";"
+Declaration → "$" Identifiant ["=" Expression] ";"
+Affectation → "$" Identifiant "=" Expression ";"
+Expression  → Nombre | Chaine | "$" Identifiant
+Switch      → "switch" "(" Expression ")" "{" Case* Default? "}"
+Case        → "case" Expression ":" Instruction*
+Default     → "default" ":" Instruction*
+AutreInstruction → "if" | "while" | "for"
+
+Identifiant → Lettre (Lettre | Chiffre | "_")*
+Nombre      → Chiffre+
+Chaine      → '"' Caractere* '"'
+Lettre      → "a".."z" | "A".."Z"
+Chiffre     → "0".."9"
+
+TOKENS RECONNUS :
+- Mots-cles : switch, case, default, if, else, while, for, break
+- Mots-cles personnalises : mohamed, ali (nom/prenom)
+- Operateurs : + - = ( ) { } ; : ,
+- Types : Identifiants ($x), Nombres, Chaines
+- Commentaires : // et /* */ sont ignores
+
+NOTES :
+- Seule l'instruction switch/case est analysee syntaxiquement en detail
+- Les autres structures (if, while, for) sont reconnues lexicalement mais ignorees syntaxiquement
+- Gestion d'erreurs : compilation continue apres une erreur
